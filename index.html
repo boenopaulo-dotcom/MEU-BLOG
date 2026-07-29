@@ -1,16 +1,134 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Blog</title>
+    <title>Seleção Brasileira - Notícias</title>
+    <style>
+        body {
+            background-color: #F2F2F2;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #FFDC00;
+            color: #002776;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border-bottom: 8px solid #009B3A;
+        }
+
+        main {
+            background-color: #FFFFFF;
+            color: #333333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        article {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #E0E0E0;
+            padding: 16px 0;
+        }
+
+        article:last-of-type {
+            border-bottom: none;
+        }
+
+        img {
+            width: 90px;
+            height: 90px;
+            border-radius: 8px;
+            margin-right: 16px;
+            object-fit: cover;
+        }
+
+        .artigo-autor {
+            font-weight: bold;
+            color: #009B3A;
+            margin: 4px 0;
+        }
+
+        h2 {
+            margin: 0 0 8px 0;
+            color: #002776;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+        }
+
+        button {
+            background-color: #F5F5F5;
+            border: 1px solid #CCC;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #EAEAEA;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Aqui vai o título de maior destaque do site</h1>
-    <h2>Títulos de menor importância do que o anterior</h2>
-    <h3>Títulos de menor importância do que o anterior</h3>
-    <h4>Títulos de menor importância do que o anterior</h4>
-    <p>São textos em formato de parágrafos</p>
-    
+    <header>
+        <h1>Portal Canarinho</h1>
+        <p>Acompanhe tudo sobre a Seleção Brasileira de Futebol</p>
+    </header>
+    <main>
+        <article>
+            <img src="images (1).jpeg"
+                alt="Bola de futebol oficial no gramado de um grande estádio sob os refletores acesos.">
+            <div>
+                <h2>Brasil se prepara para as Eliminatórias</h2>
+                <p class="artigo-autor">Por: Paulo</p>
+                <p>A comissão técnica definiu o cronograma de treinos para os próximos confrontos decisivos. O foco total está na liderança da tabela.</p>
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+        <article>
+            <img src="images.jpeg"
+                alt="Vista aérea de um estádio de futebol lotado com torcedores vestindo camisas amarelas e verdes.">
+            <div>
+                <h2>Nova geração ganha espaço no elenco</h2>
+                <p class="artigo-autor">Por: Paulo</p>
+                <p>Jovens talentos ganham destaque nos treinamentos e prometem acirrar a disputa por uma vaga entre os titulares no próximo jogo.</p>
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+    </main>
 </body>
+<script>
+    const botoes = document.querySelectorAll("button");
+
+    botoes.forEach(function (botao) {
+        let curtiu = false;
+        botao.addEventListener("click", botaoClicado);
+        function botaoClicado() {
+            console.log("fui clicado");
+            let texto = botao.querySelector("span");
+            if (curtiu === false){
+                texto.textContent++;
+                curtiu = true;
+            } else{
+                texto.textContent--;
+                curtiu = false;
+            }
+        }
+    })
+</script>
+
 </html>
